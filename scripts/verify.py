@@ -118,12 +118,13 @@ def check_precise(t):
 def check(t):
     co = t["coefficients_as_printed"]
     order = t["verdict"]["computed_order"]
-    if not order:
+    if order is None:
         return None, "no order recorded"
     A, b, c = floats(co["A"]), floats(co["b"]), floats(co.get("c"))
-    # 1. the order the dataset records holds, and (below order 14, the limit checked) the next order does not
-    res = check_tableau(A, b, c, claimed=order, max_order=order)
-    order_ok = res.status == "PASS" or f"order {order} confirmed" in res.message
+    # 1. the order the dataset records holds, and (below order 14, the limit checked) the next order does not;
+    #    for order 0 (weights that do not sum to 1, such as marco's Cash-Karp) only the failure of order 1 is checked
+    res = check_tableau(A, b, c, claimed=max(order, 1), max_order=max(order, 1))
+    order_ok = order == 0 or res.status == "PASS" or f"order {order} confirmed" in res.message
     if order < 14:
         nxt = check_tableau(A, b, c, claimed=order + 1, max_order=order + 1)
         order_ok = order_ok and nxt.status == "FAIL" and f"only up to {order}" in nxt.message

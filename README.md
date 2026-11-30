@@ -6,7 +6,7 @@
 
 Runge–Kutta coefficients are copied by hand from papers into code, and from code into more code. One wrong digit can lower a method's order without any visible sign: adaptive step control shrinks the step until the error looks fine, and a test on y′ = λy cannot see a wrong stage time. This catalogue shows where each table came from, how the library copies differ, and what was checked.
 
-**823 tableaux from 34 open-source libraries**, each read at a pinned version and checked against the order conditions. 40 methods were compared with their first published source.
+**826 tableaux from 34 open-source libraries**, each read at a pinned version and checked against the order conditions. 40 methods were compared with their first published source.
 
 ## Where to start
 
@@ -22,10 +22,10 @@ Runge–Kutta coefficients are copied by hand from papers into code, and from co
 | | Count |
 |---|---|
 | Tables read from the libraries | 847 |
-| Held back: defects reported but not yet confirmed by the maintainers | 24 (in 10 libraries) |
-| **Tables published here** | **823** |
-| Coefficient groups (tables whose A, b, c and embedded weights agree to 12 significant digits) | 362 |
-| Distinct method names among them | 319 |
+| Held back: defects reported but not yet confirmed by the maintainers | 21 (in 7 libraries) |
+| **Tables published here** | **826** |
+| Coefficient groups (tables whose A, b, c and embedded weights agree to 12 significant digits) | 365 |
+| Distinct method names among them | 322 |
 | Methods compared with their first published source | 40 |
 | Tables with a NodePy second opinion (all agree) | 680 |
 

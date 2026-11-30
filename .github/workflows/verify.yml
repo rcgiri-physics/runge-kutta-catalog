@@ -4,7 +4,7 @@ on:
   push:
   pull_request:
   schedule:
-    - cron: "0 6 * * 1"  # weekly, so a new physverify or NumPy release cannot break it unnoticed
+    - cron: "0 6 * * 1"  # weekly: replays the archived data with the pinned physverify, mpmath and NumPy (requirements.txt), so a change to the data or scripts that breaks a check is seen; it does not test new releases
 
 jobs:
   verify:
