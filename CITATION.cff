@@ -19,7 +19,7 @@ identifiers:
     description: Version 0.1.0 (Zenodo)
 repository-code: https://github.com/rcgiri-physics/runge-kutta-catalog
 abstract: >-
-  823 Butcher tables read from 34 open-source ODE libraries at pinned versions,
+  826 Butcher tables read from 34 open-source ODE libraries at pinned versions,
   checked against the order conditions with physverify and to 50 digits, with a
   NodePy second opinion, and comparisons of 40 methods with their first
   published sources; and 88 Rosenbrock and W-method tables from 10 libraries,
