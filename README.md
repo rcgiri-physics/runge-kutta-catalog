@@ -6,7 +6,7 @@
 
 Runge–Kutta coefficients are copied by hand from papers into code, and from code into more code. One wrong digit can lower a method's order without any visible sign: adaptive step control shrinks the step until the error looks fine, and a test on y′ = λy cannot see a wrong stage time. This catalogue shows where each table came from, how the library copies differ, and what was checked.
 
-**826 tableaux from 34 open-source libraries**, each read at a pinned version and checked against the order conditions. 40 methods were compared with their first published source.
+**826 tableaux from 34 open-source libraries**, each read at a pinned version and checked against the order conditions. 40 methods were compared with their first published source. Separate sections hold 96 Rosenbrock and W-method tables and 59 low-storage tables.
 
 ## Where to start
 
@@ -14,7 +14,8 @@ Runge–Kutta coefficients are copied by hand from papers into code, and from co
 - **[SOURCES.md](SOURCES.md):** the 40 methods compared with their first published source. Each card gives the reference with a DOI or archived link, how the comparison was made, how many library copies agree and how closely, and the tableau.
 - **[ERRATA.md](ERRATA.md):** errors found in published sources and in libraries, and failures that are not defects.
 - **[CATALOGUE.md](CATALOGUE.md):** every table, grouped by coefficients, with its order, stage order and the libraries that carry it.
-- **[ROSENBROCK.md](ROSENBROCK.md):** 88 Rosenbrock and W-method tables from 10 libraries, with the order for the exact Jacobian, the order as a W-method (any approximate Jacobian), the embedded order, R(inf) and A-stability, each linked to its source file at a pinned commit.
+- **[ROSENBROCK.md](ROSENBROCK.md):** 96 Rosenbrock and W-method tables from 10 libraries, with the order for the exact Jacobian, the order as a W-method (any approximate Jacobian), the embedded order, R(inf) and A-stability, each linked to its source file at a pinned commit.
+- **[LOW_STORAGE.md](LOW_STORAGE.md):** 57 low-storage methods (2N, 2C, 3S*, 3S*+ and 2R+ to 5R+ forms) from OrdinaryDiffEq.jl, each unfolded to the Butcher table the code actually uses and checked with its stage times.
 - **[examples/convergence.py](examples/convergence.py):** runs the five start-here methods on y′ = y cos t, and shows a confirmed library defect (Feagin 12 with c₂ = 2) turning a 12th-order method into a first-order one on y′ = t.
 
 ## The counts, and how they relate
@@ -42,6 +43,7 @@ pip install -r requirements.txt     # physverify, mpmath, numpy, pinned
 python scripts/verify.py            # every table, double precision
 python scripts/verify.py --precise --max-stages 13   # 50-digit residuals against the archive
 python scripts/verify_rosenbrock.py # Rosenbrock tables: exact-Jacobian, W-method and embedded orders
+python scripts/low_storage.py       # low-storage tables: unfold, compare, re-check
 python examples/convergence.py
 ```
 
@@ -55,11 +57,16 @@ python examples/convergence.py
 | `data/methods.jsonl` | one line per coefficient group: display name, all names used, order, coefficients, libraries, references |
 | `data/summary.json` | the counts above |
 | `data/rosenbrock.jsonl` | one line per Rosenbrock table: library, commit and link to the source file, alpha, Gamma, b, embedded weights, orders, R(inf), A-stability margin |
-| `scripts/` | `verify.py`, `verify_rosenbrock.py`, the page generators (`render.py`, `render_sources.py`, `render_start.py`, `render_rosenbrock.py`) and the SciPy example |
+| `data/low_storage.jsonl` | one line per low-storage table: library, commit and link to the line, form, coefficients as printed, the unfolded Butcher table (34 digits), claim, order, embedded order, node deviation, verdict, defect or label |
+| `scripts/` | `verify.py`, `verify_rosenbrock.py`, `low_storage.py`, the page generators (`render.py`, `render_sources.py`, `render_start.py`, `render_rosenbrock.py`, `render_low_storage.py`) and the SciPy example |
 
 ## Rosenbrock and W-methods
 
-`data/rosenbrock.jsonl` holds 88 Rosenbrock tables from OrdinaryDiffEq.jl, Hairer's RODAS, PETSc, KPP, NCAR MICM, MESA, EarthSciIntegrator, Deneb, PyFR and OpenFOAM, in the standard (alpha, Gamma, b) form. Each record links to the library file at the commit read. `python scripts/verify_rosenbrock.py` recomputes the order with the exact Jacobian, the order as a W-method and the embedded order: all 88 reproduce, and all 37 order claims stored with a table are met. Three methods are compared with their first published source (`scripts/rosenbrock_sources.py`): ROS3P with Lang and Verwer (2001), 4 copies agree to 3.3e-16; RODAS with Hairer's own code, 7 copies agree to 3.6e-14; ROS2 with Verwer, Spee, Blom and Hundsdorfer (1999), 8 copies agree to 2.2e-16. Copies are found by their coefficients, which shows, for example, that OpenFOAM's `rodas34` is Hairer's RODAS and PETSc's `TSROSW2P` is ROS2. Not yet included: tables from libraries with reported but unconfirmed defects, first-source comparisons for the other Rosenbrock methods, and dense output.
+`data/rosenbrock.jsonl` holds 96 Rosenbrock tables from OrdinaryDiffEq.jl, Hairer's RODAS, PETSc, KPP, NCAR MICM, MESA, EarthSciIntegrator, Deneb, PyFR and OpenFOAM, in the standard (alpha, Gamma, b) form. Each record links to the library file at the commit read. `python scripts/verify_rosenbrock.py` recomputes the order with the exact Jacobian, the order as a W-method and the embedded order: all 96 reproduce, and all 45 order claims stored with a table are met. PETSc's four fourth-order methods (GRK4T, SHAMP4, VELDD4, 4L) are included twice: as read in the census, where they were built with a₂₁ = −2 and so are not the named methods (a confirmed defect, see [ERRATA.md](ERRATA.md)), and after the fix. Three methods are compared with their first published source (`scripts/rosenbrock_sources.py`): ROS3P with Lang and Verwer (2001), 4 copies agree to 3.3e-16; RODAS with Hairer's own code, 7 copies agree to 3.6e-14; ROS2 with Verwer, Spee, Blom and Hundsdorfer (1999), 8 copies agree to 2.2e-16. Copies are found by their coefficients, which shows, for example, that OpenFOAM's `rodas34` is Hairer's RODAS and PETSc's `TSROSW2P` is ROS2. Not yet included: tables from libraries with reported but unconfirmed defects, first-source comparisons for the other Rosenbrock methods, and dense output.
+
+## Low-storage methods
+
+`data/low_storage.jsonl` holds the 57 low-storage methods of OrdinaryDiffEq.jl's `OrdinaryDiffEqLowStorageRK` at 535e41f, and the two that were fixed since again at the fixing commit. A low-storage method is stored as the few coefficients its update loop needs, so `scripts/low_storage.py` runs a port of that loop on symbolic vectors to get the Butcher table the code actually uses, including the stage times. For the 2N methods, `physverify.butcher.from_low_storage` gives the same table. 53 of the 57 methods meet their claim; two are confirmed defects (both fixed) and two have coefficients printed to 5 to 8 digits. One table is held back until its defect is confirmed.
 
 ## Other families
 
