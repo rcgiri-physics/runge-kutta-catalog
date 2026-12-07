@@ -74,6 +74,6 @@ The census also covered IMEX coupling, dense output, symplectic splitting and li
 
 ## Citing and licence
 
-Cite as in [CITATION.cff](CITATION.cff): [doi:10.5281/zenodo.24412889](https://doi.org/10.5281/zenodo.24412889) for all versions, or the DOI of the version you used (0.1.0: [doi:10.5281/zenodo.24412890](https://doi.org/10.5281/zenodo.24412890)). The data (`data/` and the generated pages) is under [CC BY 4.0](LICENSE-DATA), the scripts under the [MIT licence](LICENSE). Coefficients are as published by the libraries and their sources; each table records where it was read.
+Cite as in [CITATION.cff](CITATION.cff): [doi:10.5281/zenodo.24412889](https://doi.org/10.5281/zenodo.24412889) for all versions, or the DOI of the version you used (0.2.0: [doi:10.5281/zenodo.24942108](https://doi.org/10.5281/zenodo.24942108); 0.1.0: [doi:10.5281/zenodo.24412890](https://doi.org/10.5281/zenodo.24412890)). The data (`data/` and the generated pages) is under [CC BY 4.0](LICENSE-DATA), the scripts under the [MIT licence](LICENSE). Coefficients are as published by the libraries and their sources; each table records where it was read.
 
 Corrections are welcome: if a table, a name or a reference here is wrong, please open an issue.

@@ -17,6 +17,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24412890
     description: Version 0.1.0 (Zenodo)
+  - type: doi
+    value: 10.5281/zenodo.24942108
+    description: Version 0.2.0 (Zenodo)
 repository-code: https://github.com/rcgiri-physics/runge-kutta-catalog
 abstract: >-
   826 Butcher tables read from 34 open-source ODE libraries at pinned versions,
