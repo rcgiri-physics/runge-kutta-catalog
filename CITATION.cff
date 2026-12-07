@@ -6,8 +6,8 @@ authors:
   - family-names: Giri
     given-names: Ram Chandra
     orcid: "https://orcid.org/0009-0008-7149-7938"
-version: 0.1.0
-date-released: 2026-11-21
+version: 0.2.0
+date-released: 2026-12-07
 license: CC-BY-4.0
 doi: 10.5281/zenodo.24412889
 identifiers:
@@ -24,7 +24,9 @@ abstract: >-
   NodePy second opinion, and comparisons of 40 methods with their first
   published sources; and 88 Rosenbrock and W-method tables from 10 libraries,
   each linked to its source at a pinned commit, with the order for the exact
-  Jacobian, the order as a W-method and the embedded order. Includes errata for
+  Jacobian, the order as a W-method and the embedded order (96 tables in 0.2.0);
+  and 59 low-storage tables from OrdinaryDiffEq.jl, unfolded to the Butcher
+  table the code uses and checked with their stage times. Includes errata for
   published sources and confirmed library defects, and scripts that re-check
   every table.
 keywords:
@@ -32,6 +34,7 @@ keywords:
   - Butcher tableau
   - Rosenbrock methods
   - W-methods
+  - low-storage Runge-Kutta
   - order conditions
   - ODE solvers
   - code verification
